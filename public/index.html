@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Shop Billing System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🏥 Medical Shop Billing System</h1>
+            <p>Relational Database Management Project</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('billing')">💊 New Bill</button>
+            <button class="tab-btn" onclick="showTab('medicines')">📦 Medicines</button>
+            <button class="tab-btn" onclick="showTab('customers')">👥 Customers</button>
+            <button class="tab-btn" onclick="showTab('bills')">🧾 Bills History</button>
+            <button class="tab-btn" onclick="showTab('reports')">📊 Reports</button>
+        </div>
+
+        <!-- Billing Tab -->
+        <div id="billing" class="tab-content active">
+            <h2>Create New Bill</h2>
+
+            <div class="form-group">
+                <label>Customer Phone:</label>
+                <div class="input-with-btn">
+                    <input type="text" id="customerPhone" placeholder="Enter phone number">
+                    <button onclick="searchCustomer()">Search</button>
+                    <button onclick="showAddCustomerForm()">+ New Customer</button>
+                </div>
+                <div id="customerInfo" class="info-box"></div>
+            </div>
+
+            <!-- Add Customer Form (Hidden by default) -->
+            <div id="addCustomerForm" style="display: none;">
+                <h3>Add New Customer</h3>
+                <input type="text" id="newCustomerName" placeholder="Customer Name" required>
+                <input type="text" id="newCustomerPhone" placeholder="Phone" required>
+                <input type="email" id="newCustomerEmail" placeholder="Email (optional)">
+                <input type="text" id="newCustomerAddress" placeholder="Address (optional)">
+                <button onclick="addCustomer()">Save Customer</button>
+                <button onclick="hideAddCustomerForm()">Cancel</button>
+            </div>
+
+            <div class="form-group">
+                <label>Search Medicine:</label>
+                <input type="text" id="medicineSearch" placeholder="Type medicine name" onkeyup="searchMedicine()">
+                <div id="medicineResults" class="search-results"></div>
+            </div>
+
+            <h3>Bill Items</h3>
+            <table id="billItemsTable">
+                <thead>
+                    <tr>
+                        <th>Medicine</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="billItemsBody">
+                    <tr>
+                        <td colspan="5" class="empty-message">No items added</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3"><strong>Total:</strong></td>
+                        <td colspan="2"><strong id="totalAmount">₹0.00</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="form-group">
+                <label>Payment Method:</label>
+                <select id="paymentMethod">
+                    <option value="Cash">Cash</option>
+                    <option value="Card">Card</option>
+                    <option value="UPI">UPI</option>
+                </select>
+            </div>
+
+            <button class="btn-primary" onclick="generateBill()">Generate Bill</button>
+            <button class="btn-secondary" onclick="clearBill()">Clear</button>
+        </div>
+
+        <!-- Medicines Tab -->
+        <div id="medicines" class="tab-content">
+            <h2>Medicines Inventory</h2>
+            <button onclick="showAddMedicineForm()">+ Add Medicine</button>
+            <button onclick="loadMedicines()">🔄 Refresh</button>
+
+            <!-- Add Medicine Form -->
+            <div id="addMedicineForm" style="display: none; margin: 20px 0;">
+                <h3>Add New Medicine</h3>
+                <input type="text" id="medName" placeholder="Medicine Name" required>
+                <input type="number" id="medPrice" placeholder="Price" step="0.01" required>
+                <input type="number" id="medStock" placeholder="Stock Quantity" required>
+                <button onclick="addMedicine()">Save</button>
+                <button onclick="hideAddMedicineForm()">Cancel</button>
+            </div>
+
+            <div id="medicinesList"></div>
+        </div>
+
+        <!-- Customers Tab -->
+        <div id="customers" class="tab-content">
+            <h2>Customers List</h2>
+            <button onclick="loadCustomers()">🔄 Refresh</button>
+            <div id="customersList"></div>
+        </div>
+
+        <!-- Bills Tab -->
+        <div id="bills" class="tab-content">
+            <h2>Bills History</h2>
+            <button onclick="loadBills()">🔄 Refresh</button>
+            <div id="billsList"></div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports" class="tab-content">
+            <h2>Reports & Analytics</h2>
+
+            <div class="report-section">
+                <h3>Top Selling Medicines</h3>
+                <button onclick="loadTopMedicines()">Load Report</button>
+                <div id="topMedicines"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
