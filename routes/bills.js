@@ -21,25 +21,10 @@ router.get("/", async (req, res) => {
 // GET bill by ID with all items
 router.get("/:id", async (req, res) => {
   try {
-    // Get bill header
-    const [billHeader] = await db.query(
-      `
-            SELECT b.*, c.customer_name, c.phone, c.email, c.address
-            FROM bills b
-            JOIN customers c ON b.customer_id = c.customer_id
-            WHERE b.bill_id = ?
-        `,
-      [req.params.id]
-    );
-
-    if (billHeader.length === 0) {
-      return res.status(404).json({ success: false, error: "Bill not found" });
-    }
-
-    // Get bill items
+    // Get bill items with medicine details
     const [billItems] = await db.query(
       `
-            SELECT bi.*, m.medicine_name, m.category
+            SELECT bi.*, m.medicine_name
             FROM bill_items bi
             JOIN medicines m ON bi.medicine_id = m.medicine_id
             WHERE bi.bill_id = ?
@@ -49,10 +34,7 @@ router.get("/:id", async (req, res) => {
 
     res.json({
       success: true,
-      data: {
-        ...billHeader[0],
-        items: billItems,
-      },
+      data: billItems,
     });
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });

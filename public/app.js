@@ -436,6 +436,7 @@ async function loadBills() {
                             <th>Phone</th>
                             <th>Amount</th>
                             <th>Payment</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -453,6 +454,20 @@ async function loadBills() {
                                 <td><span class="badge badge-success">${
                                   bill.payment_method
                                 }</span></td>
+                                <td>
+                                    <button class="btn-small" onclick="viewBillDetails(${
+                                      bill.bill_id
+                                    })">📋 View Items</button>
+                                </td>
+                            </tr>
+                            <tr id="bill-details-${
+                              bill.bill_id
+                            }" style="display: none;">
+                                <td colspan="7" style="padding: 0;">
+                                    <div id="bill-items-${
+                                      bill.bill_id
+                                    }" class="bill-details-container"></div>
+                                </td>
                             </tr>
                         `
                           )
@@ -463,6 +478,58 @@ async function loadBills() {
     }
   } catch (error) {
     listDiv.innerHTML = '<div class="error">Error loading bills</div>';
+  }
+}
+
+// View Bill Details (Items)
+async function viewBillDetails(billId) {
+  const detailsRow = document.getElementById(`bill-details-${billId}`);
+  const itemsDiv = document.getElementById(`bill-items-${billId}`);
+
+  // Toggle visibility
+  if (detailsRow.style.display === "table-row") {
+    detailsRow.style.display = "none";
+    return;
+  }
+
+  detailsRow.style.display = "table-row";
+  itemsDiv.innerHTML = '<div class="loading">Loading items...</div>';
+
+  try {
+    console.log("Fetching items for bill:", billId);
+    const response = await fetch(`${API_URL}/bills/${billId}`);
+    const result = await response.json();
+    console.log("Bill items response:", result);
+
+    if (result.success && result.data.length > 0) {
+      const billData = result.data;
+
+      itemsDiv.innerHTML = `
+        <div style="padding: 15px 20px; background: #f8f9fa;">
+          <strong style="color: #6366f1;">📋 Items Purchased:</strong>
+          <ul style="margin: 10px 0; padding-left: 20px; list-style: none;">
+            ${billData
+              .map(
+                (item) => `
+              <li style="padding: 8px 0; border-bottom: 1px solid #e0e0e0;">
+                <strong>${item.medicine_name}</strong> - ${item.quantity} unit${
+                  item.quantity > 1 ? "s" : ""
+                }
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+        </div>
+      `;
+    } else {
+      itemsDiv.innerHTML =
+        '<div style="padding: 20px; color: #999;">No items found for this bill.</div>';
+    }
+  } catch (error) {
+    console.error("Error loading bill items:", error);
+    itemsDiv.innerHTML =
+      '<div class="error" style="padding: 20px;">Error loading bill items</div>';
   }
 }
 

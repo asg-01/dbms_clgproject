@@ -14,6 +14,7 @@ A professional medical shop billing system built with **Node.js**, **Express**, 
 ## 🚀 Quick Setup (For GitHub Users)
 
 ### **Prerequisites:**
+
 - [Node.js](https://nodejs.org/) (v14 or higher)
 - [MySQL](https://dev.mysql.com/downloads/mysql/) (v8.0 or higher)
 - [Git](https://git-scm.com/)
@@ -21,12 +22,14 @@ A professional medical shop billing system built with **Node.js**, **Express**, 
 ### **Installation Steps:**
 
 #### **1. Clone the Repository**
+
 ```bash
 git clone https://github.com/asg-01/dbms_clgproject.git
 cd dbms_clgproject
 ```
 
 #### **2. Install Dependencies**
+
 ```bash
 npm install
 ```
@@ -34,11 +37,13 @@ npm install
 #### **3. Configure Database**
 
 Create a `.env` file in the root directory:
+
 ```bash
 # Copy the example below and add your MySQL credentials
 ```
 
 Add this content to `.env`:
+
 ```env
 DB_HOST=localhost
 DB_USER=root
@@ -47,35 +52,43 @@ DB_NAME=medical_shop_db
 DB_PORT=3306
 PORT=3000
 ```
+
 **⚠️ Replace `your_mysql_password_here` with your actual MySQL password!**
 
 #### **4. Create Database**
 
 **Option A: Using MySQL Workbench (Recommended)**
+
 1. Open MySQL Workbench and connect to your server
 2. Go to **File → Open SQL Script**
 3. Select `database/schema.sql` from the project folder
 4. Click **Execute** ⚡ (or press Ctrl+Shift+Enter)
 
 **Option B: Using Command Line**
+
 ```bash
 mysql -u root -p < database/schema.sql
 ```
+
 Enter your MySQL password when prompted.
 
 #### **5. Start the Server**
+
 ```bash
 npm start
 ```
 
 You should see:
+
 ```
 ✅ Database connected successfully!
 🚀 Server running on http://localhost:3000
 ```
 
 #### **6. Open the Application**
+
 Open your browser and navigate to:
+
 ```
 http://localhost:3000/index.html
 ```
@@ -130,12 +143,14 @@ CUSTOMERS (1) ──< (M) BILLS (1) ──< (M) BILL_ITEMS (M) >── (1) MEDIC
 ### **Tables:**
 
 1. **medicines** - Stores medicine inventory
+
    - `medicine_id` (Primary Key)
    - `medicine_name`
    - `price`
    - `stock_quantity`
 
 2. **customers** - Stores customer information
+
    - `customer_id` (Primary Key)
    - `customer_name`
    - `phone` (Unique)
@@ -143,6 +158,7 @@ CUSTOMERS (1) ──< (M) BILLS (1) ──< (M) BILL_ITEMS (M) >── (1) MEDIC
    - `address`
 
 3. **bills** - Stores bill/invoice headers
+
    - `bill_id` (Primary Key)
    - `customer_id` (Foreign Key → `customers`)
    - `bill_date`
@@ -162,6 +178,7 @@ CUSTOMERS (1) ──< (M) BILLS (1) ──< (M) BILL_ITEMS (M) >── (1) MEDIC
 ## 🎯 Features
 
 ### **Core Functionality:**
+
 - 💊 **Medicine Management**: Add, view, update, and delete medicines
 - 👥 **Customer Management**: Maintain customer database
 - 🧾 **Billing System**: Generate bills with automatic stock updates
@@ -169,6 +186,7 @@ CUSTOMERS (1) ──< (M) BILLS (1) ──< (M) BILL_ITEMS (M) >── (1) MEDIC
 - 🔄 **Transaction Management**: Atomic operations for data integrity
 
 ### **Technical Features:**
+
 - RESTful API architecture
 - Relational database with foreign key constraints
 - Transaction-based bill generation
@@ -180,6 +198,7 @@ CUSTOMERS (1) ──< (M) BILLS (1) ──< (M) BILL_ITEMS (M) >── (1) MEDIC
 ## 📖 Usage Guide
 
 ### **1. Create a New Bill:**
+
 1. Navigate to the "New Bill" tab
 2. Search for customer by phone number or add a new customer
 3. Search and add medicines to the bill
@@ -187,11 +206,13 @@ CUSTOMERS (1) ──< (M) BILLS (1) ──< (M) BILL_ITEMS (M) >── (1) MEDIC
 5. Click "Generate Bill"
 
 ### **2. Manage Medicines:**
+
 1. Go to "Medicines" tab
 2. Click "+ Add Medicine" to add new inventory
 3. View all medicines with stock levels
 
 ### **3. View Reports:**
+
 1. Navigate to "Reports & Analytics" tab
 2. Click "Load Report" to see top-selling medicines
 
